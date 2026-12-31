@@ -18,7 +18,6 @@
     "@base-ui/react": "^1.8.0",
     "@heroicons/react": "^2.2.0",
     "@next/bundle-analyzer": "^16.0.0",
-    "@sentry/nextjs": "^11",
     "@tanstack/react-virtual": "^3.14.13",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
