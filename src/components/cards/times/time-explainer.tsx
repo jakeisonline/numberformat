@@ -1,57 +1,26 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useTime } from "react-timer-hook"
+import { LiveTime } from "@/components/cards/times/live-time"
+import NumberDescription from "@/components/number-card/number-description"
+import NumberExample from "@/components/number-card/number-example"
+import PartDecorator from "@/components/part-decorator"
 import useSelectedLocaleContext from "@/hooks/use-selected-locale-context"
 import { getDatetimePartTypes } from "@/lib/utils"
-import NumberDescription from "../../number-card/number-description"
-import NumberExample from "../../number-card/number-example"
-import PartDecorator from "../../part-decorator"
-import { Skeleton } from "../../ui/skeleton"
 
 export default function DatetimeExplainer() {
-  const [isClient, setIsClient] = useState(false)
   const { selectedLocale } = useSelectedLocaleContext()
-  // Fix me: this is impure.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const currentDate = new Date()
+
+  const currentDate = new Date(0)
   const localisedTime = new Intl.DateTimeFormat(selectedLocale.value, {
     timeStyle: "medium",
   })
   const timeParts = localisedTime.formatToParts(currentDate)
   const { dayPeriod } = getDatetimePartTypes(timeParts)
 
-  useTime()
-
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
-
   return (
     <div className="text-center">
       <NumberExample>
-        {!isClient && (
-          <div className="flex items-center space-x-1.5">
-            <Skeleton className="h-9 w-9 bg-black/5 dark:bg-white/10" />
-            <Skeleton className="h-6 w-3 bg-black/5 dark:bg-white/10" />
-            <Skeleton className="h-9 w-9 bg-black/5 dark:bg-white/10" />
-            <Skeleton className="h-6 w-3 bg-black/5 dark:bg-white/10" />
-            <Skeleton className="h-9 w-9 bg-black/5 dark:bg-white/10" />
-          </div>
-        )}
-        {isClient &&
-          timeParts.map((part, index) => {
-            return (
-              <PartDecorator
-                key={index}
-                type={part.type}
-                matchTypes={["hour", "minute", "second", "dayPeriod"]}
-                className={`mx-0.5 text-3xl`}
-              >
-                {part.value}
-              </PartDecorator>
-            )
-          })}
+        <LiveTime />
       </NumberExample>
       <NumberDescription>
         Time is written as

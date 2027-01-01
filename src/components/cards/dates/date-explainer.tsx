@@ -1,14 +1,13 @@
 "use client"
 
+import { LiveDate } from "@/components/cards/dates/live-date"
 import useSelectedLocaleContext from "@/hooks/use-selected-locale-context"
 import NumberExample from "../../number-card/number-example"
 import PartDecorator from "../../part-decorator"
 
 export default function DatetimeExplainer() {
   const { selectedLocale } = useSelectedLocaleContext()
-  // Fix me: this is impure.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const currentDate = new Date()
+  const currentDate = new Date(0)
   const localisedShortDate = new Intl.DateTimeFormat(selectedLocale.value, {
     dateStyle: "short",
   })
@@ -21,18 +20,7 @@ export default function DatetimeExplainer() {
   return (
     <div className="text-center">
       <NumberExample>
-        {shortDateParts.map((part, index) => {
-          return (
-            <PartDecorator
-              key={index}
-              type={part.type}
-              matchTypes={["weekday", "day", "month", "year"]}
-              className="[:not(:first-child):not(:last-child)]:mx-0.5 text-3xl sm:mx-0.5"
-            >
-              {part.value}
-            </PartDecorator>
-          )
-        })}
+        <LiveDate />
       </NumberExample>
       <p className="mt-3">
         Short date is written as

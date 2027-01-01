@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "cn"
 import useSelectedLocaleContext from "@/hooks/use-selected-locale-context"
 import { RELATIVE_TIME_EXAMPLES } from "@/lib/const"
 import { relativeIdiomaticTimeFormatter, relativeNumericTimeFormatter } from "@/lib/formatters"
@@ -19,7 +20,7 @@ export function RelativeTimeList() {
   return (
     <ExamplesList>
       <ExamplesListHeading>Relative Times</ExamplesListHeading>
-      <ExamplesListContent className={selectedLocale.value === browserLocale ? "gap-y-4" : ""}>
+      <ExamplesListContent className={cn(selectedLocale.value === browserLocale && "gap-y-4")}>
         {RELATIVE_TIME_EXAMPLES.map((example) => {
           const selectedLocaleRelativeTime = getRelativeTime(
             selectedLocale.value,
