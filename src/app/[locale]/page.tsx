@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Home from "@/app/page"
+import Home from "@/components/home"
 import { LOCALES } from "@/lib/const"
 import { getLocaleByValue } from "@/lib/utils"
 
@@ -29,5 +29,5 @@ export default async function LocalePage(props: LocalePageProps) {
     notFound()
   }
 
-  return <Home localeOverride={params.locale} />
+  return <Home locale={getLocaleByValue(params.locale)} />
 }

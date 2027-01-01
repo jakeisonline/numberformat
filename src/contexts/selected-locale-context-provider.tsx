@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useState } from "react"
+import { getBrowserLocale } from "@/lib/browser-locale"
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/const"
 import { TSelectedLocaleContextType, TLocale } from "@/lib/types"
 import { getLocaleByValue } from "@/lib/utils"
@@ -8,37 +9,33 @@ import { getLocaleByValue } from "@/lib/utils"
 export const SelectedLocaleContext = createContext<TSelectedLocaleContextType>({
   selectedLocale: DEFAULT_LOCALE,
   browserLocale: undefined,
-  localeOverride: undefined,
   handleSelectedLocaleChange: () => {},
   randomizeSelectedLocale: () => {},
   resetSelectedLocale: () => {},
 })
 
 type SelectedLocaleContextProviderProps = {
-  browserLocale: string
-  localeOverride?: string
+  locale?: TLocale | undefined
   children: React.ReactNode
 }
 
-export default function SelectedLocaleContextProvider({
-  browserLocale,
-  localeOverride,
-  children,
-}: SelectedLocaleContextProviderProps) {
-  const displayLocale = localeOverride || browserLocale
-  const [selectedLocale, setSelectedLocale] = useState<TLocale>(getLocaleByValue(displayLocale))
+export default function SelectedLocaleContextProvider({ locale, children }: SelectedLocaleContextProviderProps) {
+  const [selectedLocale, setSelectedLocale] = useState<TLocale>(getLocaleByValue(locale?.value ?? ""))
+  const browserLocale = getBrowserLocale()
 
-  const handleSelectedLocaleChange = (localeValue: string) => {
-    const locale = getLocaleByValue(localeValue)
-    if (!locale) throw new Error(`Invalid locale value: ${localeValue}`)
+  const handleSelectedLocaleChange = (localeKey: string) => {
+    const selectedLocale = getLocaleByValue(localeKey)
+    const currentLocale = locale
 
-    if (locale.value !== browserLocale) {
-      window.history.pushState(null, "", `/${locale.value.toLowerCase()}`)
+    if (!selectedLocale) throw new Error(`Invalid locale value: ${localeKey}`)
+
+    if (selectedLocale.value !== currentLocale?.value) {
+      window.history.pushState(null, "", `/${selectedLocale.value.toLowerCase()}`)
     } else {
       window.history.pushState(null, "", "/")
     }
 
-    setSelectedLocale(locale)
+    setSelectedLocale(selectedLocale)
   }
 
   const randomizeSelectedLocale = () => {
@@ -47,7 +44,7 @@ export default function SelectedLocaleContextProvider({
   }
 
   const resetSelectedLocale = () => {
-    handleSelectedLocaleChange(browserLocale)
+    handleSelectedLocaleChange(locale?.value ?? "")
   }
 
   return (
