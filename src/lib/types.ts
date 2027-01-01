@@ -1,7 +1,6 @@
 export type TSelectedLocaleContextType = {
   selectedLocale: TLocale
   browserLocale: string | undefined
-  localeOverride?: string
   handleSelectedLocaleChange: (localeValue: string) => void
   randomizeSelectedLocale: () => void
   resetSelectedLocale: () => void
